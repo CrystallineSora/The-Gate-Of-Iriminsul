@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Gate of Irminsul | Official Compendium</title>
+    <style>
+        :root {
+            --bg-void: #07090e;
+            --bg-card: #10141f;
+            --bg-card-hover: #161c2b;
+            --gold-accent: #d4af37;
+            --gold-soft: #f3e5ab;
+            --cyan-cosmic: #5bc0be;
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --border-subtle: rgba(212, 175, 55, 0.25);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-void);
+            color: var(--text-main);
+            font-family: 'Georgia', serif;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Header & Hero */
+        header {
+            background: radial-gradient(circle at top, #171e31 0%, #07090e 75%);
+            text-align: center;
+            padding: 60px 20px 40px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .subtitle-top {
+            font-family: sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--cyan-cosmic);
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 2.3rem;
+            color: var(--gold-accent);
+            letter-spacing: 2px;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+            margin-bottom: 12px;
+        }
+
+        .tagline {
+            max-width: 650px;
+            margin: 0 auto;
+            color: var(--text-muted);
+            font-style: italic;
+            font-size: 0.95rem;
+        }
+
+        /* Navigation Tabs */
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 15px 10px;
+            background: rgba(10, 13, 20, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border-subtle);
+            backdrop-filter: blur(8px);
+        }
+
+        nav button {
+            background: transparent;
+            border: 1px solid var(--border-subtle);
+            color: var(--text-main);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-family: sans-serif;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        nav button.active, nav button:hover {
+            background: var(--gold-accent);
+            color: #07090e;
+            font-weight: bold;
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Main Container */
+        main {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 18px 60px;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: var(--gold-accent);
+            font-size: 1.6rem;
+            border-left: 3px solid var(--gold-accent);
+            padding-left: 12px;
+            margin-bottom: 20px;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 18px;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .card:hover {
+            background: var(--bg-card-hover);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .card h3 {
+            color: var(--gold-soft);
+            font-size: 1.2rem;
+        }
+
+        .badge {
+            font-family: sans-serif;
+            font-size: 0.72rem;
+            padding: 3px 10px;
+            border-radius: 12px;
+            background: rgba(91, 192, 190, 0.15);
+            color: var(--cyan-cosmic);
+            border: 1px solid rgba(91, 192, 190, 0.3);
+        }
+
+        .badge-gold {
+            background: rgba(212, 175, 55, 0.15);
+            color: var(--gold-accent);
+            border-color: rgba(212, 175, 55, 0.4);
+        }
+
+        .badge-sealed {
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+            border-color: rgba(239, 68, 68, 0.4);
+        }
+
+        p {
+            margin-bottom: 10px;
+            font-size: 0.96rem;
+        }
+
+        ul {
+            padding-left: 20px;
+            margin-bottom: 10px;
+            color: var(--text-muted);
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        strong {
+            color: var(--gold-soft);
+        }
+
+        /* Grid Stats */
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .stat-box {
+            background: rgba(7, 9, 14, 0.6);
+            border: 1px solid var(--border-subtle);
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .stat-label {
+            font-family: sans-serif;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .stat-value {
+            font-size: 1.05rem;
+            color: var(--gold-accent);
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 1px solid var(--border-subtle);
+            color: var(--text-muted);
+            font-family: sans-serif;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="subtitle-top">Official Archive &bull; Crystalline_Sora</div>
+        <h1>THE GATE OF IRMINSUL</h1>
+        <p class="tagline">"Ketika tinta hitam pertama membentuk narasi, akar kosmologi tertanam di dunia raksasa di bawah cahaya Heioz dan tiga rembulannya."</p>
+    </header>
+
+    <nav>
+        <button class="active" onclick="showTab('beranda', this)">Beranda</button>
+        <button onclick="showTab('kosmologi', this)">Kosmologi</button>
+        <button onclick="showTab('entitas', this)">Entitas & Makhluk</button>
+        <button onclick="showTab('wilayah', this)">Wilayah & Cerita</button>
+    </nav>
+
+    <main>
+        <!-- TAB 1: BERANDA -->
+        <section id="beranda" class="section active">
+            <h2>Selamat Datang di Arsip Iriminsul</h2>
+            <div class="card">
+                <p><strong>The Gate of Irminsul (TGOI)</strong> adalah kisah epik fantasi-kosmik yang berlatar di sebuah planet raksasa bergravitasi ekstrem, tempat legenda para dewa purba, seratus makhluk unik dari <em>LivingEgg Sisik Cosmos</em>, hingga rahasia di balik akar kosmologi saling bertautan.</p>
+                <p>Gunakan menu navigasi di atas untuk menjelajahi struktur kosmologi, profil entitas legendaris, geografi Kerajaan Albatica, serta naskah cerita yang terus diperbarui.</p>
+                
+                <div class="stat-grid">
+                    <div class="stat-box">
+                        <div class="stat-label">Gravitasi Planet</div>
+                        <div class="stat-value">9,3 G</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Bintang Utama</div>
+                        <div class="stat-value">Heioz</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Tiga Rembulan</div>
+                        <div class="stat-value">Lune, Orynd, Aethy</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Skala Geografi</div>
+                        <div class="stat-value">15.000+ KM / Wilayah</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: KOSMOLOGI -->
+        <section id="kosmologi" class="section">
+            <h2>Hierarki Kosmologi TGOI</h2>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>Hexenzirkel</h3>
+                    <span class="badge badge-sealed">Classified &bull; Lapisan Tertinggi</span>
+                </div>
+                <p>Entitas misterius yang wujudnya di dunia hanyalah konsep samaran di atas lapisan ontologis kosmologi yang jauh lebih tinggi. Hanya dengan <strong>2% Otoritas Eksistensi</strong>, kedudukan mereka melampaui manifestasi 10% <em>The Twelve Gods</em>.</p>
+                <ul>
+                    <li><strong>Ivory:</strong> Menetap dalam kesunyian hamparan es Kutub Selatan Iriminsul.</li>
+                    <li><strong>Merlin Mauve:</strong> Menikmati ketenangan di wilayah barat daya Albatica, Aetheria.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>The Twelve Gods</h3>
+                    <span class="badge badge-gold">Poros Utama Kosmos</span>
+                </div>
+                <p>Dua belas poros tertinggi yang dilindungi oleh hukum <strong>Singularity Identity</strong> (tidak dapat dipecah, digandakan, atau ditiru), <strong>Anti-Dualism</strong>, serta bersifat <em>Non-Deterministik Berbasis Residu</em> di sekitar <em>The Tree of Living</em>.</p>
+                <ul>
+                    <li><strong>Tale (The God of Humanities):</strong> <em>Primordial Human in All Cosmos</em> yang menyatukan seluruh narasi kemanusiaan melalui <em>Temporal Self-Reset</em>.</li>
+                    <li><strong>The Old Ones of the Cosmos:</strong> Lahir bersamaan dengan tinta hitam pertama pembentuk narasi awal TGOI; turun menetap di Planet Iriminsul melalui avatar di dekat <em>The Tree of Living</em>.</li>
+                    <li><strong>The Ruler of All Dimension:</strong> Penguasa seluruh lapisan dimensi dan ruang ketiadaan (<em>Nullity</em>).</li>
+                    <li><strong>The Creature that Eats All Stories:</strong> Entitas pemakan garis waktu dan narasi tanpa batas.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>The Tree of Living &amp; Nullity</h3>
+                    <span class="badge">Akar Kosmologi</span>
+                </div>
+                <p><strong>The Tree of Living</strong> adalah akar kosmologi itu sendiri yang ditanam di Planet Iriminsul dan disembunyikan secara ontologis, dikelilingi oleh lapisan Dimensi, <em>Universe</em>, <em>Timeline</em>, hingga ruang ketiadaan mutlak bernama <strong>Nullity</strong>.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>29 Architect of Prophecy</h3>
+                    <span class="badge">Arsitek Tatanan Dunia</span>
+                </div>
+                <p>Para dewa pembentuk hukum alam, takdir, dan peradaban—di antaranya <em>The God of Forge</em> (penempa artefak ilahi), <em>Azriel (God of Prosperity)</em>, <em>God of War</em>, <em>God of Lies</em>, <em>God of Times</em>, dan <em>The Warden of Magic and Wisdom</em>.</p>
+            </div>
+        </section>
+
+        <!-- TAB 3: ENTITAS & MAKHLUK -->
+        <section id="entitas" class="section">
+            <h2>100 Unique Creatures &amp; Fauna Purba</h2>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>Miphort &mdash; The Keeper of All Things</h3>
+                    <span class="badge badge-gold">100 Unique Creatures</span>
+                </div>
+                <p>Entitas raksasa setinggi 40&ndash;45 meter dengan tanduk berlian prisma pemantul energi, lubang dimensi, serta <strong>Kapak Bermata Kembar</strong> tempaan <em>The God of Forge</em> yang sanggup merobek struktur dimensi. Kelak menjadi sahabat Crystal dan mewariskan tongkat <strong>Altair</strong>.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>The White Horse Areion (The White Horse of Dawn)</h3>
+                    <span class="badge badge-gold">100 Unique Creatures</span>
+                </div>
+                <p>Kuda putih agung sepanjang 8&ndash;9 meter dengan 6 sayap (bentang 12 meter), mata biru <em>True Sight</em>, dan tanduk berlian lurus. Menetap di danau besar di luar <strong>Kota Fontaine</strong>. Mampu terbang melampaui kecepatan cahaya dan membekukan lawan melalui <strong>Solar Stasis</strong> selama bintang Heioz bersinar.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>The Monkey King</h3>
+                    <span class="badge badge-gold">Fourth Cardinals &bull; 100 Unique Creatures</span>
+                </div>
+                <p>Salah satu penguasa <em>Great All Beast Civilization</em> bertinggi asli 3&ndash;3,5 meter (dapat membesar hingga 1.000 meter). Memiliki peningkatan kekuatan eksponensial berbasis <strong>JOY</strong>, penyamaran hingga tingkat fenomena fisika (<em>un-matter</em>), nyawa cadangan <em>Self-Backup</em>, serta tongkat ilahi <strong>Lux Regis Summi</strong>.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>Chenoa'd &mdash; Red Swan Calamity</h3>
+                    <span class="badge badge-gold">100 Unique Creatures</span>
+                </div>
+                <p>Pemilik selendang rajutan penopang pulau dan kemampuan bawaan <strong>Kunstlich</strong> yang sanggup meniru 100% wujud serta kekuatan lawannya secara mutlak.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>Zimu &mdash; Penjaga Kutub Selatan</h3>
+                    <span class="badge">Fauna Purba Kutub Selatan</span>
+                </div>
+                <p>Makhluk raksasa perpaduan kadal dan kura-kura setinggi <strong>350 meter</strong> yang berkeliaran bebas di Kutub Selatan dan menghormati <strong>Ivory</strong> sebagai <em>Alpha</em>. Menguasai kombinasi semburan es ekstrem dan petir yang mampu meratakan pegunungan.</p>
+            </div>
+        </section>
+
+        <!-- TAB 4: WILAYAH & CERITA -->
+        <section id="wilayah" class="section">
+            <h2>Geografi Kerajaan Albatica &amp; Naskah</h2>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>Kerajaan Albatica (Albatica Kingdom Territory)</h3>
+                    <span class="badge">Semenanjung Timur</span>
+                </div>
+                <p>Kerajaan besar yang dijaga oleh <strong>8 Komandan Divisi Albatica</strong> dan terbagi menjadi beberapa wilayah utama:</p>
+                <ul>
+                    <li><strong>Albatica Kingdom:</strong> Pusat pemerintahan di jantung wilayah.</li>
+                    <li><strong>Fontaine &amp; Aetheria:</strong> Wilayah pesisir selatan dan barat daya (lokasi danau Areion dan kediaman Merlin Mauve).</li>
+                    <li><strong>Vanora &amp; Sylvestar:</strong> Penjaga perbatasan barat yang menghadap rimba raksasa <strong>Dark Wood</strong> (berjarak 15.000 km menuju pegunungan utara).</li>
+                    <li><strong>Avalon, Asterin, &amp; Maristella:</strong> Wilayah utara hingga garis pantai maritim timur.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>Daftar Bab (Segera Hadir)</h3>
+                    <span class="badge badge-gold">Chronicles</span>
+                </div>
+                <p><em>Prologue &amp; Chapter 1 sedang dalam tahap penyusunan ulang oleh penulis. Naskah lengkap akan segera diterbitkan di halaman ini.</em></p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        &copy; 2026 The Gate of Irminsul &bull; Created by Crystalline_Sora
+    </footer>
+
+    <script>
+        function showTab(tabId, btnElement) {
+            // Sembunyikan semua section
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(sec => sec.classList.remove('active'));
+
+            // Hapus status aktif dari semua tombol
+            const buttons = document.querySelectorAll('nav button');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // Tampilkan section yang dipilih & aktifkan tombolnya
+            document.getElementById(tabId).classList.add('active');
+            btnElement.classList.add('active');
+        }
+    </script>
+
+</body>
+</html>
