@@ -8,52 +8,54 @@
 <link rel="preconnect" href="https://gstatic.com" crossorigin>
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
-:root{--bg:#06080f;--card:rgba(16,22,36,0.85);--gold:#d4af37;--gold2:#f5e6ab;--cyan:#5bc0be;--txt:#e2e8f0;--mut:#94a3b8;--brd:rgba(212,175,55,0.28)}
+:root{--bg:#05070e;--card:linear-gradient(145deg,rgba(18,25,42,0.92),rgba(10,14,26,0.96));--gold:#d4af37;--gold2:#f7e8b2;--cyan:#5bc0be;--txt:#e2e8f0;--mut:#94a3b8;--brd:rgba(212,175,55,0.32)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{background:radial-gradient(ellipse at bottom,#0d1426 0%,#05070c 100%);color:var(--txt);font-family:'Cormorant Garamond',serif;font-size:18px;line-height:1.65;overflow-x:hidden;min-height:100vh}
-#cosmos{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-.topbar{position:sticky;top:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:rgba(6,8,15,0.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--brd)}
-.brand{font-family:'Cinzel Decorative',serif;font-weight:700;font-size:0.95rem;color:var(--gold);letter-spacing:1.2px;text-shadow:0 0 10px rgba(212,175,55,0.35)}
-.menu-btn{background:rgba(212,175,55,0.08);border:1px solid var(--brd);color:var(--gold);font-family:'Cinzel',serif;font-size:0.85rem;padding:6px 12px;border-radius:8px;cursor:pointer}
-.drawer{position:fixed;top:0;right:0;width:265px;height:100%;background:#0a0e1a;border-left:1px solid var(--brd);z-index:200;padding:24px 18px;transform:translateX(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;gap:10px;will-change:transform}
+body{background:radial-gradient(ellipse at top,#111936 0%,#05070e 65%,#030408 100%);color:var(--txt);font-family:'Cormorant Garamond',serif;font-size:18px;line-height:1.68;overflow-x:hidden;min-height:100vh}
+#cosmos{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.topbar{position:sticky;top:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:rgba(5,7,14,0.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--brd)}
+.brand{font-family:'Cinzel Decorative',serif;font-weight:700;font-size:0.92rem;color:var(--gold);letter-spacing:1.2px;text-shadow:0 0 12px rgba(212,175,55,0.4)}
+.menu-btn{background:rgba(212,175,55,0.1);border:1px solid var(--brd);color:var(--gold2);font-family:'Cinzel',serif;font-size:0.84rem;padding:6px 13px;border-radius:8px;cursor:pointer}
+.drawer{position:fixed;top:0;right:0;width:270px;height:100%;background:#090d1a;border-left:1px solid var(--brd);z-index:200;padding:24px 18px;transform:translateX(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;gap:9px;will-change:transform}
 .drawer.open{transform:translateX(0)}
-.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--brd);padding-bottom:12px;margin-bottom:8px;font-family:'Cinzel Decorative',serif;font-size:0.9rem;color:var(--gold)}
-.drawer button.nav-item{background:rgba(255,255,255,0.03);border:1px solid transparent;color:var(--txt);text-align:left;padding:12px 14px;border-radius:8px;font-family:'Cinzel',serif;font-weight:600;font-size:0.88rem;letter-spacing:0.8px;cursor:pointer;transition:background .2s,border-color .2s}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--brd);padding-bottom:12px;margin-bottom:6px;font-family:'Cinzel Decorative',serif;font-size:0.88rem;color:var(--gold)}
+.drawer button.nav-item{background:rgba(255,255,255,0.03);border:1px solid transparent;color:var(--txt);text-align:left;padding:11px 14px;border-radius:8px;font-family:'Cinzel',serif;font-weight:600;font-size:0.86rem;letter-spacing:0.6px;cursor:pointer;transition:.2s}
 .drawer button.nav-item.active,.drawer button.nav-item:hover{border-color:var(--gold);background:rgba(212,175,55,0.14);color:var(--gold2)}
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:150;opacity:0;pointer-events:none;transition:opacity .3s ease}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.68);z-index:150;opacity:0;pointer-events:none;transition:opacity .3s ease}
 .overlay.show{opacity:1;pointer-events:auto}
-header{text-align:center;padding:42px 20px 28px;background:radial-gradient(circle at top,rgba(28,38,64,0.55),transparent 70%)}
-.logo-img{max-width:300px;width:82%;height:auto;margin:0 auto 14px;display:block;filter:drop-shadow(0 0 18px rgba(212,175,55,0.45));animation:float 4.5s ease-in-out infinite;will-change:transform}
+header{text-align:center;padding:44px 20px 30px;position:relative;border-bottom:1px solid rgba(212,175,55,0.15)}
+.logo-img{max-width:310px;width:84%;height:auto;margin:0 auto 14px;display:block;filter:drop-shadow(0 0 22px rgba(212,175,55,0.48));animation:float 4.5s ease-in-out infinite;will-change:transform}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-.sub-top{font-family:'Cinzel',serif;font-size:0.72rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--cyan);margin-bottom:8px}
-.tagline{max-width:600px;margin:0 auto;color:var(--mut);font-style:italic;font-size:1.05rem}
-main{max-width:860px;margin:10px auto 60px;padding:0 16px}
+.sub-top{font-family:'Cinzel',serif;font-size:0.72rem;letter-spacing:3px;text-transform:uppercase;color:var(--cyan);margin-bottom:10px}
+.tagline{max-width:620px;margin:0 auto 18px;color:var(--mut);font-style:italic;font-size:1.06rem}
+.cta-wattpad{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:30px;background:linear-gradient(135deg,#d4af37,#9f7b18);color:#06080f;font-family:'Cinzel',serif;font-weight:700;font-size:0.86rem;letter-spacing:0.8px;text-decoration:none;box-shadow:0 4px 20px rgba(212,175,55,0.35);transition:transform .2s,box-shadow .2s}
+.cta-wattpad:hover{transform:translateY(-2px);box-shadow:0 6px 26px rgba(212,175,55,0.55)}
+main{max-width:860px;margin:14px auto 64px;padding:0 16px}
 .sec{display:none;animation:fade .35s ease}
 .sec.active{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-h2{font-family:'Cinzel Decorative',serif;color:var(--gold);font-size:1.35rem;border-left:3px solid var(--gold);padding-left:12px;margin:20px 0 16px;letter-spacing:0.8px}
-.card{background:var(--card);border:1px solid var(--brd);border-radius:12px;padding:18px;margin-bottom:14px}
+h2{font-family:'Cinzel Decorative',serif;color:var(--gold);font-size:1.3rem;border-left:3px solid var(--gold);padding-left:12px;margin:22px 0 14px;letter-spacing:0.8px}
+.hero-box{background:var(--card);border:1px solid var(--brd);border-radius:14px;padding:22px;margin-bottom:18px;box-shadow:0 10px 30px rgba(0,0,0,0.55),inset 0 0 24px rgba(212,175,55,0.05);position:relative}
+.hero-box::before{content:"✦  ARSIP KOSMOLOGI IRIMINSUL  ✦";display:block;font-family:'Cinzel',serif;font-size:0.72rem;letter-spacing:2.5px;color:var(--gold);text-align:center;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid rgba(212,175,55,0.2)}
+.card{background:var(--card);border:1px solid var(--brd);border-radius:12px;padding:18px;margin-bottom:14px;box-shadow:0 6px 20px rgba(0,0,0,0.4)}
 .acc-head{display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:10px}
-.acc-head h3{font-family:'Cinzel',serif;color:var(--gold2);font-size:1.1rem;letter-spacing:0.5px}
-.badge{font-family:'Plus Jakarta Sans',sans-serif;font-size:0.68rem;padding:3px 9px;border-radius:20px;background:rgba(91,192,190,0.15);color:var(--cyan);border:1px solid rgba(91,192,190,0.35);white-space:nowrap}
-.badge.g{background:rgba(212,175,55,0.15);color:var(--gold);border-color:rgba(212,175,55,0.4)}
-.badge.r{background:rgba(239,68,68,0.15);color:#f87171;border-color:rgba(239,68,68,0.4)}
-.acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s ease}
-.acc-inner{overflow:hidden}
-.card.open .acc-body{grid-template-rows:1fr;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.08)}
+.acc-head h3{font-family:'Cinzel',serif;color:var(--gold2);font-size:1.08rem;letter-spacing:0.5px}
+.badge{font-family:'Plus Jakarta Sans',sans-serif;font-size:0.68rem;padding:3px 9px;border-radius:20px;background:rgba(91,192,190,0.14);color:var(--cyan);border:1px solid rgba(91,192,190,0.35);white-space:nowrap}
+.badge.g{background:rgba(212,175,55,0.14);color:var(--gold);border-color:rgba(212,175,55,0.4)}
+.badge.r{background:rgba(239,68,68,0.14);color:#f87171;border-color:rgba(239,68,68,0.4)}
+.acc-body{max-height:0;overflow:hidden;opacity:0;transition:max-height .45s ease,opacity .3s ease}
+.card.open .acc-body{max-height:4500px;opacity:1;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.08)}
 .hint{font-family:'Plus Jakarta Sans',sans-serif;font-size:0.75rem;color:var(--mut);margin-bottom:10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
-.stat{background:rgba(6,8,15,0.7);border:1px solid var(--brd);padding:10px 12px;border-radius:8px}
-.stat small{font-family:'Plus Jakarta Sans',sans-serif;font-size:0.68rem;color:var(--mut);text-transform:uppercase;display:block}
-.stat b{font-family:'Cinzel',serif;color:var(--gold);font-size:1rem}
-.covers{display:flex;gap:14px;overflow-x:auto;padding-bottom:8px}
-.covers img{width:165px;border-radius:10px;border:1px solid var(--brd);box-shadow:0 6px 18px rgba(0,0,0,0.6)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-top:16px}
+.stat{background:rgba(5,7,14,0.82);border:1px solid rgba(212,175,55,0.25);padding:12px;border-radius:10px;text-align:center}
+.stat small{font-family:'Plus Jakarta Sans',sans-serif;font-size:0.66rem;color:var(--cyan);letter-spacing:1px;text-transform:uppercase;display:block;margin-bottom:3px}
+.stat b{font-family:'Cinzel',serif;color:var(--gold2);font-size:0.98rem}
+.covers{display:flex;gap:14px;overflow-x:auto;padding-bottom:6px;justify-content:center}
+.covers img{width:165px;border-radius:10px;border:1px solid var(--brd);box-shadow:0 8px 22px rgba(0,0,0,0.7)}
 ul{padding-left:18px;margin:8px 0}
-li{margin-bottom:6px}
-p{margin-bottom:10px}
+li{margin-bottom:8px}
+p{margin-bottom:11px}
 footer{text-align:center;padding:24px;border-top:1px solid var(--brd);font-family:'Cinzel',serif;font-size:0.78rem;color:var(--mut)}
 </style>
-
 </head>
 <body>
 <canvas id="cosmos"></canvas>
@@ -68,110 +70,176 @@ footer{text-align:center;padding:24px;border-top:1px solid var(--brd);font-famil
   <div class="drawer-head"><span>NAVIGASI ARSIP</span><button class="menu-btn" onclick="toggleMenu()">&times;</button></div>
   <button class="nav-item active" onclick="go('beranda',this)">Beranda &amp; Sampul</button>
   <button class="nav-item" onclick="go('kosmologi',this)">Kosmologi &amp; Dewa</button>
-  <button class="nav-item" onclick="go('entitas',this)">100 Unique Creatures</button>
-  <button class="nav-item" onclick="go('wilayah',this)">Wilayah &amp; Naskah</button>
+  <button class="nav-item" onclick="go('unique',this)">100 Unique Creatures</button>
+  <button class="nav-item" onclick="go('creatures',this)">World Creatures</button>
+  <button class="nav-item" onclick="go('wilayah',this)">Wilayah &amp; Wattpad</button>
 </aside>
 
 <header>
-  <div class="sub-top">Official Archive &bull; Crystalline_Sora</div>
-  <img src="logo.png" alt="The Gate of Iriminsul" class="logo-img" onerror="this.outerHTML='<h1 style=\'font-family:Cinzel,serif;color:#d4af37;font-size:2rem\'>THE GATE OF IRIMINSUL</h1>'">
+  <div class="sub-top">Official Compendium &bull; Crystalline_Sora</div>
+  <img src="logo.png" alt="The Gate of Iriminsul" class="logo-img" onerror="this.outerHTML='<h1 style=\'font-family:Cinzel Decorative,serif;color:#d4af37;font-size:1.9rem\'>THE GATE OF IRIMINSUL</h1>'">
   <p class="tagline">"Ketika tinta hitam pertama membentuk narasi, akar kosmologi tertanam di dunia raksasa di bawah cahaya Heioz dan tiga rembulannya."</p>
+  <!-- GANTI TANDA # DI BAWAH INI DENGAN LINK NOVEL WATTPAD-MU -->
+  <a href="https://www.wattpad.com/story/361937781?utm_source=android&utm_medium=link&utm_content=story_info&wp_page=story_details_button&wp_uname=CrystallinE_Sora" target="_blank" rel="noopener" class="cta-wattpad">&#10022; Baca Novel di Wattpad</a>
 </header>
 
 <main>
+  <!-- 1. BERANDA -->
   <section id="beranda" class="sec active">
-    <h2>Selamat Datang di Iriminsul</h2>
-    <div class="card">
-      <p><b>The Gate of Iriminsul (TGOI)</b> adalah kisah fantasi-kosmik berlatar planet raksasa bergravitasi ekstrem, tempat bersemayamnya akar kosmologi, para dewa purba, dan seratus makhluk unik kelahiran <i>LivingEgg Sisik Cosmos</i>.</p>
+    <h2>Dunia Raksasa Iriminsul</h2>
+    <div class="hero-box">
+      <p><b>Planet Iriminsul</b> adalah dunia fantasi-kosmik kolosal berdiameter dan bermassa <b>3 kali lipat Matahari</b> (&plusmn;4.178.052 km) dengan tekanan gravitasi permukaan mencapai <b>9,3G</b>. Di bawah tatapan sang bintang raksasa <b>Heioz</b> serta tiga bulan pengiringnya&mdash;<b>Lune</b>, <b>Orynd</b>, dan <b>Aethy</b>&mdash;terbentang empat wilayah geografis ekstrem yang dihuni lebih dari 70 ras serta berbagai era peradaban yang telah silih berganti selama jutaan abad.</p>
+      <p>Di pusat lautan dunia berdirilah <b>Pulau Kentrika</b>, tempat tumbuhnya <b>The Living Tree</b> yang kanopinya menaungi 3% permukaan planet dan menyaring energi kosmik menjadi <i>Life Core</i>, <i>Manna</i>, serta <i>Summa-Manna</i>. Ketika gerbang dimensi misterius menyeret 30% populasi umat manusia Bumi ke dalam hukum dunia yang kejam ini, kisah perjalanan <b>Crystal Ivywood</b> menyingkap rahasia para dewa pun dimulai.</p>
       <div class="grid">
-        <div class="stat"><small>Gravitasi Planet</small><b>9,3 G</b></div>
+        <div class="stat"><small>Skala Planet</small><b>3x Matahari</b></div>
+        <div class="stat"><small>Gravitasi Permukaan</small><b>9,3 G</b></div>
         <div class="stat"><small>Bintang Utama</small><b>Heioz</b></div>
         <div class="stat"><small>Tiga Rembulan</small><b>Lune, Orynd, Aethy</b></div>
-        <div class="stat"><small>Skala Wilayah</small><b>15.000+ KM</b></div>
+        <div class="stat"><small>Populasi Ras</small><b>70+ Ras Dunia</b></div>
+        <div class="stat"><small>Geopolitik</small><b>100 Kerajaan</b></div>
       </div>
     </div>
+
     <h2>Edisi Sampul Resmi</h2>
     <div class="card">
       <div class="covers">
         <img src="cover1.png" alt="Cover 1" onerror="this.style.display='none'">
         <img src="cover2.png" alt="Cover 2" onerror="this.style.display='none'">
       </div>
-      <p class="hint">Gunakan tombol <b>&#9776; Menu</b> di pojok kanan atas untuk berpindah ke halaman Kosmologi, Entitas, dan Wilayah.</p>
+      <p class="hint" style="text-align:center;margin-top:8px">Gunakan tombol <b>&#9776; Menu</b> di pojok kanan atas untuk menjelajahi Kosmologi, 100 Unique Creatures, World Creatures, dan Wilayah.</p>
     </div>
   </section>
 
+  <!-- 2. KOSMOLOGI & DEWA -->
   <section id="kosmologi" class="sec">
-    <h2>Hierarki Kosmologi TGOI</h2>
-    <p class="hint">Ketuk setiap kartu untuk membuka detail lengkap.</p>
-        <div class="card" onclick="this.classList.toggle('open')">
+    <h2>Hierarki Kosmologi &amp; Dewa</h2>
+    <p class="hint">Ketuk setiap kartu untuk membuka penjabaran lore lengkap.</p>
+
+    <div class="card" onclick="this.classList.toggle('open')">
       <div class="acc-head"><h3>Hexencircle</h3><span class="badge r">Classified &bull; Awal Mula</span></div>
       <div class="acc-body">
         <p><b>Hexencircle</b> adalah sebuah kelompok penyihir kuno sekaligus entitas pertama yang bermanifestasi di atas dunia dan di Planet Iriminsul. Di dalamnya terdiri dari <b>7 saudari</b> yang sangat cantik dan anggun. Dikisahkan bahwa mereka terlahir secara bersamaan saat <b>AWAL MULA</b> pertama kali tertulis, menjadi sang penjaga sekaligus saksi atas terbentuknya dunia tempat kisah dan takdir merajut benang dari ketiadaan.</p>
-
-        <p>Kala itu dunia masih begitu damai. Hijau membentang dari ujung cakrawala tanpa ada langkah yang menapak, sementara laut biru yang dalam memantulkan sinar matahari tanpa ada yang berenang di dalamnya. Terlihat di tengah-tengah dunia ada <b>7 pohon</b> tumbuh dengan begitu cepat dalam posisi melingkar dan berdekatan. Warna daun yang suci dan akar yang lentur namun kokoh menari-nari membentuk ujungnya menjadi sebuah cangkang telur, lalu cangkang itu pun menetas terbuka perlahan secara beruntun dalam waktu yang sangat singkat.</p>
-
+        <p>Kala itu dunia masih begitu damai. Hijau membentang dari ujung cakrawala tanpa ada langkah yang menapak, sementara laut biru yang dalam memantulkan sinar matahari tanpa ada yang berenang di dalamnya. Di tengah-tengah dunia terlihat <b>7 pohon</b> tumbuh dengan begitu cepat dalam posisi melingkar dan berdekatan. Warna daunnya yang suci serta akarnya yang lentur namun kokoh menari-nari membentuk ujungnya menjadi sebuah cangkang telur, lalu cangkang-cangkang itu pun menetas terbuka perlahan secara beruntun dalam waktu yang sangat singkat.</p>
         <ul>
-          <li><b>Cangkang Pertama &mdash; Ivory:</b> Wanita anggun dengan rambut dan gaun berwarna putih bagai salju serta pupil mata laksana sinar rembulan yang membawa rasa tenang; terbangunlah <b>Ivory</b>, nama yang mewakili warna putih.</li>
-          <li><b>Cangkang Kedua &mdash; Rosene:</b> Rambut berwarna merah memikat bagai bunga mawar dan gaun indah bagai aliran anggur merah; terbangunlah <b>Rosene</b>, nama yang mewakili warna merah.</li>
-          <li><b>Cangkang Ketiga &mdash; Celeste:</b> Asap biru terpancar keluar menghadirkan aura megah dan menawan, dengan warna biru mata bagaikan langit cerah yang sangat luas; terbangunlah <b>Celeste</b>, nama yang mewakili warna biru.</li>
-          <li><b>Cangkang Keempat &mdash; Noir:</b> Sehelai rambut hitam pekat yang menawan bagai langit malam, kulit halus yang mewakili jiwa murni, serta mata hitam dengan bintang putih yang seakan menarik siapa pun ke dalamnya; terbangunlah <b>Noir</b>, nama yang mewakili warna hitam.</li>
-          <li><b>Cangkang Kelima &mdash; Arlene:</b> Matanya bersinar bagai batu emerald yang memancarkan rasa harapan, dengan rambut hijau muda yang seakan mewakili ibu alam itu sendiri; terbangunlah <b>Arlene</b>, nama yang mewakili janji dan harapan sang warna hijau.</li>
-          <li><b>Cangkang Keenam &mdash; Mauve:</b> Wanita dengan kilau gaun ungu misterius dan warna mata magenta yang sangat indah layaknya personifikasi pengetahuan; terbangunlah <b>Mauve</b>, nama yang memiliki warna ungu.</li>
-          <li><b>Cangkang Ketujuh &mdash; Luminous:</b> Sosok yang mewakili cahaya bintang di langit, dengan sinar mata yang seakan membimbing kehidupan ke hadapan cahaya harapan; terbangunlah <b>Luminous</b>, nama yang mewakili cahaya dan warna kuning.</li>
+          <li><b>Cangkang Pertama &mdash; Ivory (Putih):</b> Wanita anggun dengan rambut dan gaun berwarna putih bagai salju serta pupil mata laksana sinar rembulan yang membawa rasa tenang; terbangunlah <b>Ivory</b>, nama yang mewakili warna putih.</li>
+          <li><b>Cangkang Kedua &mdash; Rosene (Merah):</b> Rambut berwarna merah memikat bagai bunga mawar dan gaun indah bagai aliran anggur merah; terbangunlah <b>Rosene</b>, nama yang mewakili warna merah.</li>
+          <li><b>Cangkang Ketiga &mdash; Celeste (Biru):</b> Asap biru terpancar keluar menghadirkan aura megah dan menawan, dengan warna biru mata bagaikan langit cerah yang sangat luas; terbangunlah <b>Celeste</b>, nama yang mewakili warna biru.</li>
+          <li><b>Cangkang Keempat &mdash; Noir (Hitam):</b> Sehelai rambut hitam pekat yang menawan bagai langit malam, kulit halus yang mewakili jiwa murni, serta mata hitam dengan bintang putih yang seakan menarik siapa pun ke dalamnya; terbangunlah <b>Noir</b>, nama yang mewakili warna hitam.</li>
+          <li><b>Cangkang Kelima &mdash; Arlene (Hijau):</b> Matanya bersinar bagai batu emerald yang memancarkan rasa harapan, dengan rambut hijau muda yang seakan mewakili ibu alam itu sendiri; terbangunlah <b>Arlene</b>, nama yang mewakili janji dan harapan sang warna hijau.</li>
+          <li><b>Cangkang Keenam &mdash; Mauve (Ungu):</b> Wanita dengan kilau gaun ungu misterius dan warna mata magenta yang sangat indah layaknya personifikasi pengetahuan; terbangunlah <b>Mauve</b>, nama yang memiliki warna ungu.</li>
+          <li><b>Cangkang Ketujuh &mdash; Luminous (Kuning):</b> Sosok yang mewakili cahaya bintang di langit, dengan sinar mata yang seakan membimbing kehidupan ke hadapan cahaya harapan; terbangunlah <b>Luminous</b>, nama yang mewakili cahaya dan warna kuning.</li>
         </ul>
-
-        <p>Terbangunlah mereka, 7 wanita anggun dengan tubuh yang disebut sebagai <b>[Indefinita]</b>&mdash;tubuh yang tidak memiliki bentuk batasan fisik, spiritual, maupun psikis menurut aturan modern. Artinya, tiga konsep <i>Material</i>, <i>Astral</i>, dan <i>Saintifik</i> tergabung membentuk konsep kontradiktif dengan potensi tak terbatas dan tak diketahui. Jika dijelaskan secara visualisasi, tubuh mereka bersifat materialistik namun astral secara bersamaan, serta dapat menerima dan menolak hukum fisika di saat bersamaan. Deskripsi wadah tubuh mereka diciptakan oleh ketidakmungkinan naratif yang dimungkinkan secara paksa.</p>
+        <p>Terbangunlah mereka, 7 wanita anggun dengan tubuh yang disebut sebagai <b>[Indefinita]</b>&mdash;tubuh yang tidak memiliki bentuk batasan fisik, spiritual, maupun psikis menurut aturan modern. Tiga konsep <i>Material</i>, <i>Astral</i>, dan <i>Saintifik</i> tergabung membentuk konsep kontradiktif dengan potensi tak terbatas dan tak diketahui. Secara visualisasi, tubuh mereka bersifat materialistik namun astral secara bersamaan, serta dapat menerima dan menolak hukum fisika pada detik yang sama&mdash;sebuah wadah eksistensi yang diciptakan oleh ketidakmungkinan naratif yang dimungkinkan secara paksa.</p>
       </div>
     </div>
 
     <div class="card" onclick="this.classList.toggle('open')">
-      <div class="acc-head"><h3>The Twelve Gods</h3><span class="badge g">Poros Kosmos</span></div>
-      <div class="acc-body"><p>Dilindungi hukum <i>Singularity Identity</i>, <i>Anti-Dualism</i>, dan <i>Non-Deterministik Berbasis Residu</i> di sekitar <i>The Tree of Living</i>.</p><ul><li><b>Tale (The God of Humanities):</b> <i>Primordial Human in All Cosmos</i> pemegang <i>Temporal Self-Reset</i>.</li><li><b>The Old Ones of the Cosmos:</b> Lahir bersama tinta hitam pertama narasi TGOI; menetap di Iriminsul melalui avatar di dekat <i>The Tree of Living</i>.</li><li><b>The Ruler of All Dimension:</b> Penguasa seluruh dimensi dan ruang ketiadaan (<i>Nullity</i>).</li><li><b>The Creature that Eats All Stories:</b> Pemakan <i>timeline</i> dan narasi tanpa batas.</li></ul></div>
+      <div class="acc-head"><h3>The Twelve Gods (12 Poros Kosmos)</h3><span class="badge g">Puncak The Living Tree</span></div>
+      <div class="acc-body">
+        <p>Dua belas entitas setara yang bersemayam di puncak <b>The Living Tree</b> (Pulau Kentrika) sebagai penstabil tatanan dunia dan pemegang akses eksklusif terhadap <b>Summa-Manna</b>. Eksistensi mereka dilindungi oleh hukum <i>Singularity Identity</i>, <i>Anti-Dualism</i>, dan sifat <i>Non-Deterministik Berbasis Residu</i>. Atas mandat Batas Naratif yang lebih tinggi, mereka menyegel <b>80% kekuatannya</b>, hanya memakai <b>10%</b> untuk rutinitas sehari-hari (dan menyimpan 10% cadangan darurat)&mdash;menaikkan 1% saja memaksa mereka bertarung di luar Planet Iriminsul.</p>
+        <ul>
+          <li><b>1. The God of Lord Dragon:</b> Satu-satunya entitas dari <i>100 Unique Creatures</i> yang membuang gelar lamanya karena dianggap terlalu remeh lalu naik menjadi anggota <i>The Twelve Gods</i>. Mewakili puncak absolut <i>raw power</i> murni dan batas kekuatan fisik setiap ras. Memiliki sifat <i>Absolute Pride</i> yang membuatnya malas bertarung dengan makhluk lemah dan sering berargumen dengan <i>Tale</i>. Ia memiliki <i>Adaptasi Eksistensial Pasif</i> yang menetralkan segala serangan konseptual maupun penghapusan narasi, serta sisik purbanya menjadi cikal bakal lahirnya seluruh ras naga Iriminsul (<i>PureDragon</i>, <i>Dragonoid</i>, hingga <i>Wyvern</i>).</li>
+          <li><b>2. Tale (The God of Humanities):</b> Manusia pertama di Planet Iriminsul (<i>Primordial Human in All Cosmos</i>) yang menyatukan seluruh versi dirinya di semua <i>Timeline</i> dan lapisan narasi menjadi satu individu tunggal. Pemilik pedang api surga pemotong realitas yang mengubah gelarnya dari <i>The God of Morality</i> menjadi <i>The God of Humanities</i> karena menempatkan titik netral moralitas pada Perspektif Sang-Manusia. Ia menggunakan <i>Temporal Self-Reset</i> untuk menghapus sejarah masa lalunya agar tidak memiliki celah waktu untuk diserang.</li>
+          <li><b>3. The God of Life and Beginning:</b> Pemelihara sistem kehidupan, penciptaan, pola energi dunia, cahaya, dan ranah jiwa; mampu menciptakan eksistensi dari ruang ketiadaan (<i>Nullity</i>) di atas segel 10%.</li>
+          <li><b>4. The Goddess of Death and Ending:</b> Penguasa kematian, kehancuran, kehampaan, dan akhir dari segalanya. Pada wujud 10%, siapa pun yang masih terikat konsep kematian akan binasa seketika; pada 17% di luar planet, ia sanggup menghapus <i>Timeline</i> hingga ke Inti Eksistensi.</li>
+          <li><b>5. The Creature that Eats All Stories:</b> Anomali dari <i>100 Unique Creatures</i> yang duduk sejajar sebagai pemakan <i>timeline</i> dan alur cerita, namun terikat larangan memakan peristiwa besar yang digerakkan oleh <i>Kehendak Narasi (Beyond Fate)</i>.</li>
+          <li><b>6. The Ruler of All Dimension:</b> Penguasa seluruh struktur ruang, perbatasan, dan hierarki dimensi (4D&ndash;12D hingga ruang hampa <i>Nullity</i>) yang sudah bersifat <i>Omnipresent</i> pada wujud 10%.</li>
+          <li><b>7. The Goddess of Justice and Loves:</b> Pusat keadilan, ikatan kasih sayang, dan penentu jalur takdir bersama <i>Tale</i> dan <i>All-Knowing</i>.</li>
+          <li><b>8. The Deity of All-Knowing:</b> Pemegang segala pengetahuan tertulis maupun belum tertulis serta regulator hukum fisika Planet Iriminsul (termasuk gravitasi 9,3G).</li>
+          <li><b>9. The Fools Pantheon God:</b> Dewa kosmik yang mewakili anomali, paradoks, dan ketidakpastian di luar batas nalar.</li>
+          <li><b>10. The Goddess of Misery:</b> Dewi kosmik yang memegang esensi penderitaan, duka, dan luka eksistensial.</li>
+          <li><b>11. The Old Ones of the Cosmos:</b> Entitas purba yang lahir bersamaan dengan tinta hitam pertama pembentuk narasi awal TGOI. Ia memandang Kosmologi sebagai "Ayah", Tinta Pertama sebagai "Ibu", dan <i>The Living Tree</i> sebagai "akar dirinya", sehingga ia turun menetap di Iriminsul melalui avatar sederhana.</li>
+          <li><b>12. The Eversent of Hope and Insanity:</b> Dewa yang mewakili <i>Harapan</i> dan <i>Ketidakmasukakalan</i>&mdash;di mana <i>Insanity</i> melambangkan daya pengharapan ekstrem yang melampaui batas logika hingga memicu kontradiksi.</li>
+        </ul>
+      </div>
     </div>
+
     <div class="card" onclick="this.classList.toggle('open')">
-      <div class="acc-head"><h3>The Tree of Living &amp; Nullity</h3><span class="badge">Akar Kosmologi</span></div>
-      <div class="acc-body"><p><b>The Tree of Living</b> adalah akar kosmologi yang ditanam di Planet Iriminsul dan disembunyikan secara ontologis, dikelilingi lapisan Dimensi, <i>Universe</i>, <i>Timeline</i>, hingga ruang hampa <b>Nullity</b>.</p></div>
+      <div class="acc-head"><h3>29 Architects of Prophecy</h3><span class="badge">Arsitek Hukum Dunia</span></div>
+      <div class="acc-body">
+        <p>Dua puluh sembilan dewa pembentuk hukum alam, takdir peradaban, dan keseimbangan dunia di bawah otoritas <i>The Twelve Gods</i> (tidak memiliki akses ke <i>Summa-Manna</i> kecuali izin khusus):</p>
+        <ul>
+          <li><b>Anggota Tercatat:</b> <i>The God of Forge</i> (penempa artefak legendaris dan pengekstrak <i>Nova-Pulse</i>), <i>Azriel (God of Prosperity)</i>, <i>God of Lies</i> (dalang di balik tragedi Artefak Exaom &amp; kejatuhan peradaban futuristik <i>Orion-Veolied</i>), <i>God of War</i>, <i>God of Power</i>, <i>God of Destruction</i>, <i>God of Chaos</i>, <i>God of Times</i>, serta <i>The Warden of Magic and Wisdom</i>.</li>
+        </ul>
+      </div>
     </div>
+
     <div class="card" onclick="this.classList.toggle('open')">
-      <div class="acc-head"><h3>29 Architect of Prophecy</h3><span class="badge">Arsitek Dunia</span></div>
-      <div class="acc-body"><p>Para dewa pembentuk hukum alam dan peradaban: <i>The God of Forge</i>, <i>Azriel (God of Prosperity)</i>, <i>God of War</i>, <i>God of Lies</i>, <i>God of Times</i>, dan <i>The Warden of Magic and Wisdom</i>.</p></div>
+      <div class="acc-head"><h3>Ekosistem Life Core &amp; Power System</h3><span class="badge">Energi Fundamental</span></div>
+      <div class="acc-body">
+        <p><b>The Living Tree</b> di Pulau Kentrika menyaring energi kosmik menjadi <b>Life Core</b>, yang kemudian bercabang menjadi tiga bentuk energi utama:</p>
+        <ul>
+          <li><b>Manna (Ekstraksi Alami):</b> Disebarkan ke seluruh planet melalui jaringan akar dan atmosfer untuk digunakan seluruh ras beresonansi.</li>
+          <li><b>Summa-Manna (Ekstraksi The Twelve Gods):</b> Energi fundamental tertinggi di <i>Central Core</i> yang hanya mampu ditahan oleh entitas dengan berat eksistensi absolut.</li>
+          <li><b>Nova-Pulse (Ekstraksi God of Forge):</b> Satu biji <i>Nova-Pulse</i> setara dengan <b>2 kali lipat total energi Bintang Heioz</b> dan menyala selama 50 abad penuh. Dulu menjadi sumber energi peradaban futuristik <i>Orion-Veolied</i> sebelum peradaban itu musnah, dan kini mengalir bebas di dunia layaknya limbah energi tak bertuan.</li>
+        </ul>
+      </div>
     </div>
   </section>
 
-  <section id="entitas" class="sec">
-    <h2>100 Unique Creatures &amp; Fauna</h2>
-    <p class="hint">Ketuk kartu makhluk untuk melihat kemampuan &amp; lore.</p>
+  <!-- 3. 100 UNIQUE CREATURES -->
+  <section id="unique" class="sec">
+    <h2>100 Unique Creatures</h2>
+    <p class="hint">Seratus entitas anomali purba yang menetas dari LivingEgg Sisik Cosmos.</p>
+
     <div class="card" onclick="this.classList.toggle('open')">
-      <div class="acc-head"><h3>Miphort &mdash; Keeper of All Things</h3><span class="badge g">Unique Creature</span></div>
-      <div class="acc-body"><p>Tinggi 40&ndash;45 meter dengan tanduk berlian prisma pemantul energi, lubang dimensi, serta <b>Kapak Bermata Kembar</b> tempaan <i>The God of Forge</i>. Sahabat Crystal dan pewaris tongkat <b>Altair</b>.</p></div>
+      <div class="acc-head"><h3>Miphort &mdash; The Keeper of All Things</h3><span class="badge g">Unique Creature</span></div>
+      <div class="acc-body"><p>Penjaga ranah misteri, rahasia, dan Artefak Exaom bertinggi 40&ndash;45 meter dengan tanduk berlian prisma pemantul energi, lubang dimensi, serta <b>Kapak Bermata Kembar</b> tempaan <i>The God of Forge</i>. Ia pernah memimpin ekspedisi 60.000 tahun waktu dalam di <i>DarkRealms</i> untuk menyegel 18 fragmen Buku Kegelapan, dan kelak menjadi sahabat Crystal sekaligus pewaris tongkat <b>Altair</b>.</p></div>
     </div>
+
     <div class="card" onclick="this.classList.toggle('open')">
       <div class="acc-head"><h3>The White Horse Areion</h3><span class="badge g">Unique Creature</span></div>
-      <div class="acc-body"><p>Kuda putih 6 sayap penghuni danau di luar Kota Fontaine. Memiliki mata biru <i>True Sight</i>, kecepatan melampaui cahaya, dan kemampuan <b>Solar Stasis</b> selama bintang Heioz bersinar.</p></div>
+      <div class="acc-body"><p>Kuda putih bersayap enam (masing-masing 12 meter) dengan tanduk berlian prisma yang bersemayam di danau luar Kota Fontaine, Kerajaan Albatica. Mampu melaju melampaui kecepatan cahaya, membekukan target melalui <b>Solar Stasis</b> selama bintang Heioz bersinar, menetralkan serangan psikis, serta memperkuat Manna hingga 6 kali lipat.</p></div>
     </div>
+
     <div class="card" onclick="this.classList.toggle('open')">
       <div class="acc-head"><h3>The Monkey King</h3><span class="badge g">Fourth Cardinals</span></div>
-      <div class="acc-body"><p>Penguasa <i>Great All Beast Civilization</i> bertinggi asli 3,5 meter (maksimal 1.000 meter). Memiliki peningkatan kekuatan berbasis <b>JOY</b>, penyamaran konsep fisika, nyawa cadangan <i>Self-Backup</i>, dan tongkat <b>Lux Regis Summi</b>.</p></div>
+      <div class="acc-body"><p>Salah satu dari <i>100 Unique Creatures</i> sekaligus anggota <i>Fourth Emperor of the Beast</i> di benua <i>Great All Beast Civilization</i>. Bertinggi asli 3,5 meter (dapat membesar hingga 1.000 meter), memiliki kepribadian eksentrik, peningkatan kekuatan eksponensial berbasis <b>JOY</b>, kemampuan menyamar menjadi hukum fisika seperti Gravitasi dan <i>Black Hole</i>, nyawa cadangan <i>Self-Backup</i>, serta tongkat legendaris <b>Lux Regis Summi</b>.</p></div>
     </div>
+
     <div class="card" onclick="this.classList.toggle('open')">
       <div class="acc-head"><h3>Chenoa'd &mdash; Red Swan Calamity</h3><span class="badge g">Unique Creature</span></div>
-      <div class="acc-body"><p>Pemilik selendang penopang pulau dan kemampuan mutlak <b>Kunstlich</b> untuk meniru 100% wujud serta kekuatan lawan.</p></div>
-    </div>
-    <div class="card" onclick="this.classList.toggle('open')">
-      <div class="acc-head"><h3>Zimu &mdash; Penjaga Kutub Selatan</h3><span class="badge">Fauna Purba</span></div>
-      <div class="acc-body"><p>Monster kadal-kura-kura setinggi <b>350 meter</b> penghuni bebas Kutub Selatan yang menghormati <b>Ivory</b> sebagai <i>Alpha</i>. Menguasai semburan es ekstrem dan petir perata pegunungan.</p></div>
+      <div class="acc-body"><p>Pemilik selendang rajutan penopang pulau dan kemampuan mutlak <b>Kunstlich</b> untuk meniru 100% wujud serta kekuatan lawan secara sempurna. Pernah beradu lempar planet seukuran Jupiter selama 12 hari melawan <i>The Monkey King</i> akibat kesalahpahaman.</p></div>
     </div>
   </section>
 
-  <section id="wilayah" class="sec">
-    <h2>Kerajaan Albatica &amp; Naskah</h2>
-    <div class="card">
-      <div class="acc-head"><h3>Albatica Kingdom Territory</h3><span class="badge">Semenanjung Timur</span></div>
-      <p style="margin-top:10px">Dijaga oleh <b>8 Komandan Divisi Albatica</b> dan terbagi atas pusat kerajaan di tengah serta wilayah penyangga: <b>Fontaine</b>, <b>Aetheria</b>, <b>Vanora</b>, <b>Sylvestar</b> (berbatasan dengan rimba <b>Dark Wood</b> sejauh 15.000 km), <b>Avalon</b>, <b>Asterin</b>, dan <b>Maristella</b>.</p>
+  <!-- 4. WORLD CREATURES (DIPISAHKAN DARI 100 UNIQUE CREATURES) -->
+  <section id="creatures" class="sec">
+    <h2>World Creatures &amp; Fauna Purba</h2>
+    <p class="hint">Makhluk raksasa alami, monster benua, dan fauna endemik yang hidup di berbagai penjuru Iriminsul.</p>
+
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="acc-head"><h3>Zimu &mdash; Sang Raksasa Kutub Selatan</h3><span class="badge">Fauna Purba</span></div>
+      <div class="acc-body"><p>Monster purba menyerupai perpaduan kadal dan kura-kura setinggi <b>350 meter</b> yang hidup bebas di hamparan es Kutub Selatan Iriminsul dan menghormati <b>Ivory</b> sebagai <i>Alpha</i>. Berwatak tenang jika tidak diganggu, tetapi memiliki semburan es ekstrem serta sambaran listrik kosmik yang sanggup meratakan 5 hingga 6 gunung raksasa Iriminsul sekaligus.</p></div>
     </div>
-    <div class="card">
-      <div class="acc-head"><h3>Chronicles (Daftar Bab)</h3><span class="badge g">Segera Hadir</span></div>
-      <p style="margin-top:10px"><i>Naskah Prologue &amp; Chapter 1 sedang disusun ulang oleh Crystalline_Sora dan akan segera diterbitkan di halaman ini.</i></p>
+
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="acc-head"><h3>Ras Naga Turunan Iriminsul</h3><span class="badge">Silsilah Purba</span></div>
+      <div class="acc-body"><p>Seluruh spesies naga dan monster naga yang tersebar di benua-benua Iriminsul berasal dari sisik dan kulit purba yang berganti dari tubuh <i>The God of Lord Dragon</i> di masa lampau&mdash;terbagi mulai dari ras berkesadaran tinggi seperti <b>PureDragon</b> dan <b>Dragonoid</b> hingga monster liar seperti <b>Wyvern</b>.</p></div>
+    </div>
+  </section>
+
+  <!-- 5. WILAYAH & WATTPAD -->
+  <section id="wilayah" class="sec">
+    <h2>Empat Wilayah &amp; Geopolitik</h2>
+    <div class="card" onclick="this.classList.toggle('open')">
+      <div class="acc-head"><h3>Empat Wilayah Utama Planet Iriminsul</h3><span class="badge">Geografi Dunia</span></div>
+      <div class="acc-body">
+        <ul>
+          <li><b>Pulau Pusat Kentrika (The Central Core):</b> Terletak di tengah lautan dunia dengan luas setengah dari gabungan tiga benua utama; tempat tumbuhnya <i>The Living Tree</i> yang dikelilingi zona radiasi mematikan <i>Overflow Manna</i> radius 100 km.</li>
+          <li><b>The Land of All Promise:</b> Benua utama ras humanoid (<i>PureHuman</i>, <i>MatraHuman</i>, <i>Elf</i>, <i>Dwarf</i>, <i>Giants</i>), tempat berdirinya <b>Kerajaan Albatica</b> (dengan wilayah <i>Fontaine, Aetheria, Vanora, Sylvestar, Avalon, Asterin, Maristella</i>, dan rimba <i>Dark Wood</i> sejauh 15.000 km).</li>
+          <li><b>Great All Beast Civilization:</b> Benua bertopografi ekstrem dengan gunung-gunung menjulang raksasa yang dikuasai oleh <i>Fourth Emperor of the Beast</i>.</li>
+          <li><b>FrostFlame UniqueLand:</b> Benua ekstrem yang terbelah antara wilayah musim dingin abadi dan lautan lava abadi.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Baca Novel Resmi</h2>
+    <div class="card" style="text-align:center">
+      <h3 style="font-family:'Cinzel Decorative',serif;color:var(--gold2);margin-bottom:8px">The Gate of Iriminsul &mdash; Web Novel</h3>
+      <p>Ikuti kisah lengkap perjalanan <b>Crystal Ivywood</b> dan <b>Nero Lucius</b> menembus gerbang dunia raksasa Iriminsul langsung melalui platform resmi Wattpad.</p>
+      <!-- GANTI TANDA LINK DI BAWAH INI DENGAN LINK NOVEL WATTPAD-MU -->
+      <a href="https://www.wattpad.com/story/361937781?utm_source=android&utm_medium=link&utm_content=story_info&wp_page=story_details_button&wp_uname=CrystallinE_Sora" target="_blank" rel="noopener" class="cta-wattpad" style="margin-top:8px">&#10022; Lanjut Membaca di Wattpad</a>
     </div>
   </section>
 </main>
@@ -184,8 +252,8 @@ function go(id,btn){document.querySelectorAll('.sec').forEach(s=>s.classList.rem
 const c=document.getElementById('cosmos'),ctx=c.getContext('2d');let w,h,pts=[];
 function resize(){w=c.width=innerWidth;h=c.height=innerHeight}
 window.addEventListener('resize',resize);resize();
-for(let i=0;i<55;i++)pts.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.8+0.4,vx:(Math.random()-.5)*.25,vy:-Math.random()*.35-.1,g:Math.random()>.4});
-(function loop(){ctx.clearRect(0,0,w,h);pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.y<0)p.y=h;if(p.x<0)p.x=w;if(p.x>w)p.x=0;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=p.g?'rgba(212,175,55,0.55)':'rgba(91,192,190,0.45)';ctx.fill()});requestAnimationFrame(loop)})();
+for(let i=0;i<60;i++)pts.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.8+0.4,vx:(Math.random()-.5)*.22,vy:-Math.random()*.32-.1,g:Math.random()>.4});
+(function loop(){ctx.clearRect(0,0,w,h);pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.y<0)p.y=h;if(p.x<0)p.x=w;if(p.x>w)p.x=0;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=p.g?'rgba(212,175,55,0.58)':'rgba(91,192,190,0.45)';ctx.fill()});requestAnimationFrame(loop)})();
 </script>
 </body>
 </html>
